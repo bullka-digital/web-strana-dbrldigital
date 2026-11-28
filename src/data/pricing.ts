@@ -46,7 +46,7 @@ export const offer = {
 
 export const pricingPackages: PricingPackage[] = [
   {
-    name: "STANDARD",
+    name: "THE ONE",
     description:
       "Moderan i potpuno responzivan poslovni sajt u HTML, CSS i JavaScript tehnologijama.",
     price: "280 €",
@@ -66,7 +66,7 @@ export const pricingPackages: PricingPackage[] = [
     price: "350 €",
     priceNote: "jednokratno",
     features: [
-      "Sve iz STANDARD paketa",
+      "Sve iz THE ONE paketa",
       "Dizajn i struktura po meri vaše firme",
       "4 stranice",
       "Kontakt forma povezana sa vašim emailom",
