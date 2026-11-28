@@ -1,25 +1,8 @@
 import type { Metadata } from "next";
-import { Barlow, Montserrat, Raleway } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
+import { preload } from "react-dom";
+import "./fonts.css";
 import "./globals.css";
-
-const barlow = Barlow({
-  variable: "--font-barlow",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
-});
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin", "latin-ext"],
-  weight: ["600", "700", "800"],
-});
-
-const raleway = Raleway({
-  variable: "--font-raleway",
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "700", "800"],
-});
 
 const siteTitle =
   "Izrada poslovnih sajtova, online prodavnica i web aplikacija | DBRL DIGITAL";
@@ -57,15 +40,22 @@ export const metadata: Metadata = {
   },
 };
 
+// najvažniji fontovi se učitavaju odmah (tekst i naslovi, osnovna latinica)
+const preloadFonts = ["/fonts/barlow-400-latin.woff2", "/fonts/montserrat-latin.woff2"];
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  preloadFonts.forEach((href) =>
+    preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" }),
+  );
+
   return (
     <html
       lang="sr"
-      className={`${barlow.variable} ${montserrat.variable} ${raleway.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <GoogleTagManager gtmId="GTM-5CNRX3GP" />
       <body className="min-h-full flex flex-col bg-background text-foreground">
