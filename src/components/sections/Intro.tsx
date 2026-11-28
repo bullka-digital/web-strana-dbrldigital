@@ -15,7 +15,7 @@ export default function Intro() {
         transition={{ duration: 0.6 }}
         className="relative mx-auto max-w-4xl"
       >
-        <p className="font-heading text-2xl font-bold italic leading-snug md:text-4xl">
+        <p className="font-heading text-2xl font-bold leading-snug md:text-4xl">
           <span className="block">Sajt nije cilj sam po sebi.</span>
           <span className="mt-2 block text-background/55">
             Cilj je da vas kupac pronađe, odmah razume šta nudite i lako

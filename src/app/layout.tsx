@@ -13,7 +13,6 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin", "latin-ext"],
   weight: ["600", "700", "800"],
-  style: ["normal", "italic"],
 });
 
 const raleway = Raleway({
