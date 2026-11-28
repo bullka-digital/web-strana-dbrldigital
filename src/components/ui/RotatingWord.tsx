@@ -55,7 +55,7 @@ export default function RotatingWord({
   ]);
 
   return (
-    <span className={clsx("inline-block text-accent", className)} aria-hidden>
+    <span className={clsx("inline-block text-accent-light", className)} aria-hidden>
       {displayText}
       <span className="animate-pulse">|</span>
     </span>

@@ -6,6 +6,9 @@ import clsx from "clsx";
 type AnimatedHeadlineProps = {
   text: string;
   className?: string;
+  /** Reči koje se prikazuju u akcentnoj boji */
+  highlight?: string[];
+  highlightClassName?: string;
 };
 
 const container = {
@@ -23,6 +26,8 @@ const character = {
 export default function AnimatedHeadline({
   text,
   className,
+  highlight = [],
+  highlightClassName = "text-accent-light",
 }: AnimatedHeadlineProps) {
   const words = text.split(" ");
 
@@ -37,7 +42,13 @@ export default function AnimatedHeadline({
       {words.map((word, wordIndex) => (
         <span key={`${word}-${wordIndex}`}>
           {wordIndex > 0 && " "}
-          <span className="inline-block whitespace-nowrap">
+          <span
+            className={clsx(
+              "inline-block whitespace-nowrap",
+              highlight.includes(word.replace(/[.,!?]/g, "")) &&
+                highlightClassName,
+            )}
+          >
             {word.split("").map((char, charIndex) => (
               <motion.span
                 key={`${char}-${charIndex}`}

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# originalni video snimci (na sajtu se koriste kompresovane verzije iz public/video)
+/Video/

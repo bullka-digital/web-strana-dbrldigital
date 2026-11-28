@@ -1,15 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
-  --accent: #e5326e;
+  --background: #080a12;
+  --foreground: #ffffff;
+  /* kartice na crnoj pozadini (crna sa blagom belom nijansom) */
+  --surface: #15171e;
+  /* žuta (vaza iz hero videa): dugmad, istaknute površine, akcentne reči
+     i detalji. Na žutim površinama tekst je taman (--background). */
+  --accent: #f2f228;
+  --accent-light: #f2f228;
+  /* glavna CTA dugmad */
+  --cta: #ffffff;
+  --cta-hover: #f2f228;
+  /* svetla plavo-siva iz hero videa: svetle sekcije i kartice */
+  --mist: #b5d9e3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
   --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-mist: var(--mist);
   --font-sans: var(--font-barlow);
   --font-heading: var(--font-montserrat);
   --font-display: var(--font-raleway);
@@ -19,11 +34,44 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-barlow), Arial, Helvetica, sans-serif;
-  cursor: none;
 }
 
-@media (pointer: coarse) {
-  body {
-    cursor: auto;
+html {
+  color-scheme: dark;
+  /* fiksni header ne prekriva naslov sekcije pri skoku iz menija */
+  scroll-padding-top: 5rem;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
   }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+@keyframes service-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animate-service-progress {
+  animation-name: service-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }

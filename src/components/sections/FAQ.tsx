@@ -2,42 +2,29 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { faqs, type Faq } from "@/data/faq";
+import Button from "@/components/ui/Button";
 
-type FaqItem = {
-  question: string;
-  answer: React.ReactNode;
-};
-
-const faqs: FaqItem[] = [
-  {
-    question: "Koliko traje izrada sajta/prodavnice?",
-    answer:
-      "Zavisi od obima projekta — jednostavan prezentacioni sajt obično traje 2-3 nedelje, dok web shop ili aplikacija mogu trajati 4-8 nedelja, u zavisnosti od funkcionalnosti.",
-  },
-  {
-    question: "Da li nudite podršku nakon lansiranja?",
-    answer:
-      "Da, nudimo redovno održavanje i podršku kako bi vaš sajt ili prodavnica uvek radili besprekorno.",
-  },
-  {
-    question: "Da li imate iskustva sa vođenjem web shopa?",
-    answer: (
-      <>
-        Da — mi lično vodimo sopstveni web shop,{" "}
-        <a
-          href="https://rs-dobrila.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-accent underline underline-offset-2 hover:text-white"
-        >
-          rs-dobrila.com
-        </a>
-        , tako da tačno znamo kroz šta prolazite kao vlasnik online
-        prodavnice.
-      </>
-    ),
-  },
-];
+function renderAnswer(faq: Faq) {
+  if (!faq.link) return faq.answer;
+  const [before, ...rest] = faq.answer.split(faq.link.text);
+  if (rest.length === 0) return faq.answer;
+  return (
+    <>
+      {before}
+      <a
+        href={faq.link.href}
+        {...(faq.link.href.startsWith("#")
+          ? {}
+          : { target: "_blank", rel: "noopener noreferrer" })}
+        className="font-semibold underline underline-offset-2 hover:bg-accent"
+      >
+        {faq.link.text}
+      </a>
+      {rest.join(faq.link.text)}
+    </>
+  );
+}
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -45,12 +32,12 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="relative overflow-hidden bg-black px-8 py-14 text-white md:py-20"
+      className="relative overflow-hidden bg-mist px-8 py-14 text-background md:py-20"
     >
       {/* gradient blob */}
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-accent via-purple-500 to-indigo-500 opacity-30 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white opacity-40 blur-3xl"
         animate={{ scale: [1, 1.08, 1] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -66,7 +53,7 @@ export default function FAQ() {
           Česta pitanja
         </motion.h2>
 
-        <div className="mt-8 divide-y divide-white/10 border-t border-white/10">
+        <div className="mt-8 divide-y divide-background/15 border-t border-background/15">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
 
@@ -91,7 +78,7 @@ export default function FAQ() {
                   <motion.span
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ duration: 0.3 }}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/30 text-xl text-accent"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-background/30 text-xl text-background"
                   >
                     +
                   </motion.span>
@@ -106,8 +93,8 @@ export default function FAQ() {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <p className="pt-4 leading-relaxed text-white/60">
-                        {faq.answer}
+                      <p className="pt-4 leading-relaxed text-background/75">
+                        {renderAnswer(faq)}
                       </p>
                     </motion.div>
                   )}
@@ -115,6 +102,15 @@ export default function FAQ() {
               </motion.div>
             );
           })}
+        </div>
+
+        <div className="mt-10 flex flex-col items-start gap-4 rounded-2xl bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-heading text-lg font-bold">
+            Imate pitanje koje nije na listi?
+          </p>
+          <Button href="#contact" variant="dark">
+            Pišite nam
+          </Button>
         </div>
       </div>
     </section>
