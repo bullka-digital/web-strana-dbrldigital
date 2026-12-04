@@ -74,6 +74,8 @@ function validateStep1(fields: Fields): Errors {
   } else if (!EMAIL_PATTERN.test(fields.email.trim())) {
     errors.email = "Unesite ispravnu e-mail adresu, npr. ime@firma.rs.";
   }
+  if (fields.phone.trim() && !PHONE_PATTERN.test(fields.phone.trim()))
+    errors.phone = "Unesite ispravan broj telefona, npr. +381 60 123 4567.";
   if (!serviceOptions.includes(fields.service))
     errors.service = "Izaberite vrstu usluge.";
   if (fields.description.trim().length < 10)
@@ -167,7 +169,9 @@ export default function ContactForm() {
           access_key: WEB3FORMS_ACCESS_KEY,
           subject: `Novi upit: ${fields.service} – ${fields.company.trim()}`,
           from_name: "dbrl-digital.com",
-          botcheck: botcheck,
+          // Web3Forms odbacuje upit kao spam ako polje uopšte postoji
+          // (i "false" se računa kao popunjeno), zato ga šaljemo samo ako ga je bot čekirao.
+          ...(botcheck ? { botcheck: true } : {}),
           "Naziv firme": fields.company.trim(),
           email: fields.email.trim(),
           "Vrsta usluge": fields.service,
@@ -312,6 +316,23 @@ export default function ContactForm() {
               className={clsx(inputClass, errors.email && errorInputClass)}
             />
             {fieldError("email")}
+          </div>
+
+          <div className="sm:col-span-2">
+            <label htmlFor="contact-phone" className="text-sm font-medium">
+              Broj telefona {optional}
+            </label>
+            <input
+              {...aria("phone")}
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              placeholder="+381 60 123 4567"
+              value={fields.phone}
+              onChange={(e) => update("phone", e.target.value)}
+              className={clsx(inputClass, errors.phone && errorInputClass)}
+            />
+            {fieldError("phone")}
           </div>
 
           <div className="sm:col-span-2">
