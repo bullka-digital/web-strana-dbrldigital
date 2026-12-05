@@ -1,5 +1,20 @@
+"use client";
+
 import Link from "next/link";
 import clsx from "clsx";
+import type { MouseEvent } from "react";
+
+/** Na početnoj strani klik na logo glatko vraća na vrh i briše hash iz adrese. */
+function scrollToTop(event: MouseEvent<HTMLAnchorElement>, href: string) {
+  const onHome = window.location.pathname === "/";
+  if (!onHome || !(href.startsWith("#") || href === "/")) return;
+  event.preventDefault();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  if (window.location.hash) {
+    window.history.replaceState(null, "", window.location.pathname);
+  }
+}
 
 export default function Logo({
   className,
@@ -16,6 +31,8 @@ export default function Logo({
   return (
     <Link
       href={href}
+      onClick={(event) => scrollToTop(event, href)}
+      aria-label="dbrl digital – na početak"
       className={clsx(
         "flex shrink-0 items-center gap-2 whitespace-nowrap font-heading text-xl font-extrabold tracking-tight",
         className,
