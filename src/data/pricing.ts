@@ -48,10 +48,11 @@ export const pricingPackages: PricingPackage[] = [
   {
     name: "THE ONE",
     description:
-      "Moderan i potpuno responzivan poslovni sajt u HTML, CSS i JavaScript tehnologijama.",
+      "Moderan i potpuno responzivan poslovni sajt na jednoj stranici, u HTML, CSS i JavaScript tehnologijama.",
     price: "280 €",
     priceNote: "jednokratno",
     features: [
+      "1 stranica",
       "Prilagođen telefonu, tabletu i računaru",
       "Početna SEO postavka",
       "Svaka dodatna stranica 40 €",
@@ -68,7 +69,7 @@ export const pricingPackages: PricingPackage[] = [
     features: [
       "Sve iz THE ONE paketa",
       "Dizajn i struktura po meri vaše firme",
-      "4 stranice",
+      "3 stranice",
       "Kontakt forma povezana sa vašim emailom",
       "Predlog sadržaja sa naše strane",
       "Svaka dodatna stranica 30 €",
