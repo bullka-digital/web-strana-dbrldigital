@@ -121,7 +121,7 @@ function ServiceContent({
             rel="noopener noreferrer"
             className="text-sm font-semibold uppercase tracking-wide underline-offset-4 hover:underline"
           >
-            Pogledajte demo ↗
+            Pogledajte demo ↗︎
           </a>
         )}
       </div>

@@ -413,7 +413,7 @@ export default function ContactForm() {
               type="submit"
               className="inline-flex items-center gap-2 rounded-full bg-cta px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-black transition-colors duration-300 hover:bg-accent hover:text-background"
             >
-              Dalje ↗
+              Dalje ↗︎
             </button>
           </div>
         </div>

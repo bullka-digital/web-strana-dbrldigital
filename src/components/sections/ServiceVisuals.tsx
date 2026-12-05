@@ -65,11 +65,11 @@ export function ShopVisual() {
   return (
     <Frame>
       <BrowserBar />
-      <div className="grid grid-cols-[1fr_9rem] gap-4 p-5">
+      <div className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-[1fr_9rem]">
         <div className="grid grid-cols-2 gap-3">
           {[0, 1, 2, 3].map((i) => (
             <div key={i} className="rounded-xl bg-mist/40 p-2.5">
-              <div className="aspect-square rounded-lg bg-white" />
+              <div className="aspect-[4/3] rounded-lg bg-white sm:aspect-square" />
               <span className="mt-2 block h-2 w-3/4 rounded-full bg-background/30" />
               <div className="mt-2 flex items-center justify-between">
                 <span className="whitespace-nowrap text-[10px] font-bold text-background">

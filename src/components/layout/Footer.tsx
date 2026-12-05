@@ -75,7 +75,7 @@ export default function Footer() {
                   )}`}
                   className="font-medium underline-offset-4 hover:text-accent hover:underline"
                 >
-                  Pišite nam na Viber ↗
+                  Pišite nam na Viber ↗︎
                 </a>
               </li>
             )}
@@ -87,7 +87,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="font-medium underline-offset-4 hover:text-accent hover:underline"
                 >
-                  {social.label} ↗
+                  {social.label} ↗︎
                 </a>
               </li>
             ))}

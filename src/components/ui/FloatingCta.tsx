@@ -46,7 +46,7 @@ export default function FloatingCta() {
           transition={{ duration: 0.25 }}
           className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-background shadow-lg shadow-black/40 transition-colors hover:bg-white hover:text-black"
         >
-          Zatražite ponudu <span aria-hidden>↗</span>
+          Zatražite ponudu <span aria-hidden>↗︎</span>
         </motion.a>
       )}
     </AnimatePresence>

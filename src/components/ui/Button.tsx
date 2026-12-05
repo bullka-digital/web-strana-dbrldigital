@@ -7,7 +7,7 @@ type ButtonProps = {
   variant?: "primary" | "outline" | "outline-light" | "cta" | "dark";
   className?: string;
   onClick?: () => void;
-  /** Strelica ↗ posle teksta (podrazumevano uključena). */
+  /** Strelica ↗︎ posle teksta (podrazumevano uključena). */
   arrow?: boolean;
 };
 
@@ -39,7 +39,7 @@ export default function Button({
           aria-hidden
           className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
         >
-          ↗
+          ↗︎
         </span>
       )}
     </>

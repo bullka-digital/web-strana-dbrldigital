@@ -97,7 +97,7 @@ export default function ContactCta() {
                 )}`}
                 className="font-semibold text-white underline underline-offset-4 hover:text-accent-light"
               >
-                Pišite nam na Viber ↗
+                Pišite nam na Viber ↗︎
               </a>
             )}
           </p>
