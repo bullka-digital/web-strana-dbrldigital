@@ -100,9 +100,6 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 1.1 }}
           className="mt-10 flex flex-col items-center gap-4 [text-shadow:none] sm:flex-row sm:justify-center"
         >
-          <Button href="#contact" variant="cta">
-            Zatražite ponudu
-          </Button>
           <Button href="#contact" variant="primary">
             Besplatan predlog sajta za 24h
           </Button>

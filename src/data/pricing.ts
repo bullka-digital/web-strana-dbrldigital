@@ -91,7 +91,7 @@ export const pricingPackages: PricingPackage[] = [
       "Praćenje Google regulative",
       "Osiguranje i zaštita sajta",
       "Detaljan mesečni izveštaj",
-      "Besplatno CARE PLUS održavanje (bez mesečne naplate)",
+      "Besplatno CARE PLUS održavanje godinu dana",
     ],
     cta: "Zatražite besplatan predlog",
   },
